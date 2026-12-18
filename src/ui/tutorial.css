@@ -1,143 +1,56 @@
-/* Hallmark · shape: app screen · genre: playful · theme: custom · tokens live in index.css
- * paper: oklch(16.5% 0.012 60) · accent: oklch(66% 0.19 30) · display: ui-rounded · body: system-ui · contrast: pass · v2.0.0 */
-.tut {
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: var(--r-3);
-  padding: var(--sp-3) var(--sp-4);
-  box-shadow: var(--shadow-card);
-}
-.tut-head {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-}
-.tut-toggle {
-  all: unset;
-  flex: 1;
-  display: flex;
-  align-items: baseline;
-  gap: var(--sp-3);
-  cursor: pointer;
-  border-radius: var(--r-2);
-  min-height: var(--control-h);
-  align-items: center;
-}
-.tut-toggle:focus-visible,
-.tut-go:focus-visible,
-.tut-close:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-.tut-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-md);
-}
-.tut-count {
-  color: var(--text-dim);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
-}
-.tut-bar {
-  height: 4px;
-  margin-top: var(--sp-2);
-  background: var(--border);
-  border-radius: var(--r-1);
-  overflow: hidden;
-}
-.tut-bar > span {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-}
-.tut-close {
-  all: unset;
-  cursor: pointer;
-  color: var(--text-dim);
-  font-size: var(--text-sm);
-  padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--r-2);
-}
-.tut-close:hover {
-  color: var(--text);
-  background: var(--bg-hover);
-}
-.tut-list {
-  list-style: none;
-  margin: var(--sp-3) 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0;
-}
-.tut-step {
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) auto;
-  gap: var(--sp-3);
-  align-items: start;
-  padding: var(--sp-2) 0;
-  border-top: 1px solid var(--border-soft);
-}
-.tut-step:first-child {
-  border-top: 0;
-}
-.tut-mark {
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
-  border-radius: 50%;
-  border: 2px solid var(--text-dim);
-  display: grid;
-  place-items: center;
-  font-size: 10px;
-  line-height: 1;
-  color: transparent;
-}
-.tut-step.done .tut-mark {
-  background: var(--green);
-  border-color: var(--green);
-  color: var(--bg);
-}
-.tut-step.current .tut-mark {
-  border-color: var(--accent);
-}
-.tut-name {
-  font-size: var(--text-md);
-}
-.tut-step.current .tut-name {
-  font-weight: 650;
-}
-.tut-step.done .tut-name {
-  color: var(--text-dim);
-  text-decoration: line-through;
-}
-.tut-hint {
-  margin: 2px 0 0;
-  font-size: var(--text-sm);
-  color: var(--text-dim);
-}
-.tut-go {
-  all: unset;
-  cursor: pointer;
-  font-size: var(--text-sm);
-  font-weight: 650;
-  color: var(--accent-2);
-  padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--r-2);
-}
-.tut-go:hover {
-  background: var(--bg-hover);
-}
-.tut-done {
-  margin: var(--sp-3) 0 0;
-  font-size: var(--text-sm);
-  color: var(--green);
-}
-.tut-sr {
+/* Objetivo actual: caja translúcida arriba al centro de la vista. */
+.goal {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  z-index: 6;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(230px, calc(100% - 470px), 460px);
+  text-align: center;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+  pointer-events: none;
+}
+.goal__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.goal__hint {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #cfe6ff;
+}
+.goal__row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  pointer-events: auto;
+}
+.goal__count {
+  font-size: 11px;
+  color: #ffcc2e;
+  font-weight: 700;
+}
+.goal button {
+  min-height: 22px;
+  padding: 0 8px;
+  font-size: 11px;
+  text-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .goal {
+    top: 62px;
+    left: 14px;
+    transform: none;
+    width: calc(100% - 28px);
+    text-align: left;
+  }
+  .goal__row {
+    justify-content: flex-start;
+  }
 }

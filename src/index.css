@@ -7,48 +7,30 @@
 
 :root {
   /* colour: warm off-black surfaces tiled with cream */
-  --bg: oklch(16.5% 0.012 60);
-  --bg-panel: oklch(21% 0.014 60);
-  --bg-panel-2: oklch(25.5% 0.016 62);
-  --bg-hover: oklch(30% 0.018 62);
-  --border: oklch(34% 0.02 65);
-  --border-soft: oklch(28% 0.016 62);
-  --text: oklch(94% 0.03 85);
-  --text-dim: oklch(72% 0.03 80);
-  --cream: oklch(94% 0.035 88);
-  --on-cream: oklch(20% 0.02 60);
-  --accent: oklch(66% 0.19 30);
-  --accent-2: oklch(78% 0.13 38);
-  --on-accent: oklch(16% 0.02 40);
-  --green: oklch(78% 0.17 148);
-  --red: oklch(72% 0.17 25);
-  --yellow: oklch(82% 0.15 80);
-  --focus: oklch(88% 0.13 85);
+  --bg: #0c1726;
+  --bg-panel: #173549;
+  --bg-panel-2: #1f4560;
+  --bg-hover: #29587a;
+  --border: #0a1d2c;
+  --border-soft: #2a5578;
+  --text: #f1f7ff;
+  --text-dim: #9fc0da;
+  --cream: #ffcc2e;
+  --on-cream: #2a1a00;
+  --accent: #46b84f;
+  --accent-2: #5ccd65;
+  --on-accent: #06210c;
+  --green: #6ff07a;
+  --red: #ff7a6e;
+  --yellow: #ffcc2e;
+  --focus: #ffec6a;
   --scrim: oklch(8% 0.01 60 / 0.75);
   --shadow-ink: oklch(6% 0.01 60 / 0.55);
   --shadow-ink-soft: oklch(6% 0.01 60 / 0.35);
 
-  /* map and floor-plan materials */
-  --map-bg: oklch(14% 0.012 60);
-  --map-floor: oklch(19.5% 0.014 62);
-  --map-wall: oklch(36% 0.025 65);
-  --map-grid: oklch(30% 0.016 62 / 0.4);
-  --map-door: oklch(78% 0.17 148 / 0.22);
-  --map-storage: oklch(66% 0.19 30 / 0.16);
-  --map-storage-edge: oklch(66% 0.19 30 / 0.45);
-  --map-shelf: oklch(42% 0.08 70);
-  --map-shelf-ink: oklch(96% 0.04 85);
-  --map-fridge: oklch(40% 0.09 235);
-  --map-fridge-ink: oklch(97% 0.02 230);
-  --map-freezer: oklch(40% 0.1 275);
-  --map-freezer-ink: oklch(97% 0.02 275);
-  --map-checkout: oklch(60% 0.12 150);
-  --map-checkout-ink: oklch(15% 0.03 150);
 
   /* type: rounded display on headings and figures, system body */
-  --font-display:
-    ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN",
-    "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif;
+  --font-display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
   --font-body:
     system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --text-xs: 0.75rem;
@@ -76,15 +58,15 @@
   --sidebar-w: 192px;
 
   /* radius: one per nesting level, outermost largest */
-  --r-1: 4px;
-  --r-2: 8px;
-  --r-3: 12px;
-  --r-4: 16px;
+  --r-1: 2px;
+  --r-2: 2px;
+  --r-3: 2px;
+  --r-4: 3px;
   --r-pill: 999px;
   --radius: var(--r-3);
 
   /* shadow */
-  --shadow-card: 0 2px 0 var(--shadow-ink-soft);
+  --shadow-card: 0 3px 0 rgb(0 0 0 / 0.35);
 
   /* motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -284,16 +266,6 @@ label {
 }
 
 /* ---------- Layout ---------- */
-.app-shell {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-.main-area {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-}
 .screen {
   flex: 1;
   min-width: 0;
@@ -319,83 +291,8 @@ label {
 }
 
 /* Topbar */
-.topbar {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-4);
-  padding: var(--sp-2) var(--sp-5);
-  background: var(--bg-panel);
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
-}
-.topbar .brand {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: var(--text-md);
-  background: var(--cream);
-  color: var(--on-cream);
-  padding: var(--sp-1) var(--sp-3);
-  border-radius: var(--r-2);
-  transform: rotate(-1.5deg);
-}
-.topbar .money {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-.topbar .money.negative {
-  color: var(--red);
-}
-.topbar .datetime {
-  font-variant-numeric: tabular-nums;
-  color: var(--text-dim);
-}
-.topbar .spacer {
-  flex: 1;
-}
-.speed-controls {
-  display: flex;
-  gap: var(--sp-1);
-}
-.speed-controls button.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
 
 /* Sidebar */
-.sidebar {
-  width: var(--sidebar-w);
-  background: var(--bg-panel);
-  border-right: 1px solid var(--border);
-  padding: var(--sp-3) var(--sp-2);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  flex-shrink: 0;
-  overflow-y: auto;
-}
-.sidebar button {
-  text-align: left;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-2);
-  color: var(--text-dim);
-  font-size: var(--text-md);
-}
-.sidebar button:hover:not(:disabled) {
-  background: var(--bg-hover);
-  color: var(--text);
-}
-.sidebar button.active {
-  background: var(--bg-panel-2);
-  color: var(--text);
-  font-weight: 700;
-  box-shadow: inset 3px 0 0 var(--accent);
-}
 
 /* ---------- Components ---------- */
 .card {
@@ -629,71 +526,6 @@ th.num {
 }
 
 /* ---------- Mapa 2D ---------- */
-.map-wrap {
-  overflow: auto;
-  padding-bottom: var(--sp-2);
-  max-width: 100%;
-}
-.map-grid {
-  position: relative;
-  display: inline-block;
-  box-sizing: content-box;
-  background: var(--map-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-2);
-}
-.map-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-  pointer-events: none;
-}
-.map-tile {
-  position: absolute;
-}
-.map-tile.floor:hover {
-  background: color-mix(in oklab, var(--cream) 40%, transparent);
-  cursor: pointer;
-}
-.map-tile.storage {
-  background: var(--map-storage);
-  box-shadow: inset 0 0 0 1px var(--map-storage-edge);
-}
-.map-obj {
-  position: absolute;
-  cursor: pointer;
-  user-select: none;
-}
-.map-obj {
-  touch-action: none;
-  cursor: grab;
-}
-.map-obj:active {
-  cursor: grabbing;
-}
-.map-obj:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.map-obj.dragging {
-  opacity: 0.35;
-}
-.map-ghost {
-  pointer-events: none;
-  cursor: grabbing;
-  z-index: 3;
-  opacity: 0.9;
-}
-.map-ghost.ok {
-  background: color-mix(in oklab, var(--green) 35%, transparent);
-  box-shadow: 0 0 0 2px var(--green);
-}
-.map-ghost.bad {
-  background: color-mix(in oklab, var(--red) 35%, transparent);
-  box-shadow: 0 0 0 2px var(--red);
-}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -701,30 +533,6 @@ th.num {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-.map-obj.selected {
-  box-shadow:
-    0 0 0 2px var(--cream),
-    0 0 0 4px var(--accent);
-  z-index: 2;
-}
-.map-obj.broken {
-  outline: 2px dashed var(--red);
-}
-.map-legend {
-  display: flex;
-  gap: var(--sp-4);
-  margin-top: var(--sp-2);
-  font-size: var(--text-sm);
-  color: var(--text-dim);
-  flex-wrap: wrap;
-}
-.map-legend .chip {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  margin-right: var(--sp-1);
 }
 
 /* Menu principal */
@@ -1072,23 +880,67 @@ input.input-narrow {
   color: var(--green);
   background: color-mix(in oklab, var(--green) 14%, var(--bg-panel));
 }
-.map-legend .chip-door {
-  background: var(--map-door);
-  border: 1px solid var(--green);
+
+/* ---------- Tema pixel (Crypto Miner Tycoon): bordes duros, sin redondeos, relieve de 2 px ---------- */
+button {
+  background: #2d6a8f;
+  border: 2px solid var(--border);
+  box-shadow: inset 0 2px 0 #5a9cc4, inset 0 -2px 0 #1d4a66;
+  font-weight: 700;
 }
-.map-legend .chip-storage {
-  background: var(--map-storage);
-  border: 1px solid var(--map-storage-edge);
+button:hover:not(:disabled) {
+  background: #3a82ad;
+  border-color: var(--border);
 }
-.map-legend .chip-shelf {
-  background: var(--map-shelf);
+button.primary {
+  background: #46b84f;
+  border-color: #0b3d17;
+  color: #06210c;
+  box-shadow: inset 0 2px 0 #8ae88f, inset 0 -3px 0 #2b8a34;
 }
-.map-legend .chip-fridge {
-  background: var(--map-fridge);
+button.primary:hover:not(:disabled) {
+  background: #5ccd65;
+  border-color: #0b3d17;
 }
-.map-legend .chip-freezer {
-  background: var(--map-freezer);
+button.danger {
+  background: #b9372b;
+  color: #fff;
+  border-color: #4a0f09;
+  box-shadow: inset 0 2px 0 #e8685a, inset 0 -2px 0 #8a2218;
 }
-.map-legend .chip-checkout {
-  background: var(--map-checkout);
+button.danger:hover:not(:disabled) {
+  background: #d4483b;
+  border-color: #4a0f09;
+}
+input,
+select,
+textarea {
+  border: 2px solid var(--border);
+  background: #0c1d2c;
+  box-shadow: inset 2px 2px 0 rgb(0 0 0 / 0.35);
+}
+.card {
+  background: #1b3f58;
+  border: 2px solid var(--border);
+  box-shadow: inset 0 0 0 1px #2f6486;
+}
+.card > .card-head h2 {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffcc2e;
+}
+.screen > h1 {
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.stat {
+  border-radius: 2px;
+}
+.badge {
+  border-radius: 2px;
+}
+table.table th {
+  color: #ffcc2e;
 }

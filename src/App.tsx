@@ -6,14 +6,17 @@ import { MainMenu } from "./ui/MainMenu";
 import { ToastStack, type ToastItem } from "./ui/components";
 import { money } from "./ui/format";
 import {
-  BoltIcon,
-  CartIcon,
   FastForwardIcon,
+  Icon,
   PauseIcon,
   ScreenIcons,
 } from "./ui/icons";
 import "./ui/shell.css";
 import { TutorialPanel } from "./ui/TutorialPanel";
+import { Window } from "./ui/Window";
+import { IsoView } from "./ui/storeview/IsoView";
+import { stockOf } from "./domain/inventory";
+import { isCustomerHour } from "./core/time";
 import { DashboardScreen } from "./ui/screens/DashboardScreen";
 import { EmployeesScreen } from "./ui/screens/EmployeesScreen";
 import { FinanceScreen } from "./ui/screens/FinanceScreen";
@@ -93,6 +96,41 @@ export default function App() {
   );
 }
 
+function SaveIcon() {
+  return (
+    <Icon size={22}>
+      <path d="M5 3h12l3 3v15H5z" />
+      <path d="M8 3v6h8V3" />
+      <rect x="8" y="13" width="8" height="8" />
+    </Icon>
+  );
+}
+function ExitIcon() {
+  return (
+    <Icon size={22}>
+      <path d="M10 4H5v16h5" />
+      <path d="M10 12h10" />
+      <path d="M16 8l4 4-4 4" />
+    </Icon>
+  );
+}
+
+function Facility(props: {
+  tone: "green" | "red" | "grey" | "blue";
+  title: string;
+  lines: string[];
+  onClick: () => void;
+}) {
+  return (
+    <button type="button" className={`fac fac--${props.tone}`} onClick={props.onClick}>
+      <strong>{props.title}</strong>
+      {props.lines.map((l) => (
+        <span key={l}>{l}</span>
+      ))}
+    </button>
+  );
+}
+
 function GameShell() {
   const engine = useGameStore((s) => s.engine)!;
   const revision = useGameStore((s) => s.revision);
@@ -102,10 +140,18 @@ function GameShell() {
   const setSpeed = useGameStore((s) => s.setSpeed);
   const newGame = useGameStore((s) => s.newGame);
   const quitToMenu = useGameStore((s) => s.quitToMenu);
+  const saveNow = useGameStore((s) => s.saveNow);
 
   const state = engine.state;
-  const Screen = SCREENS[screen];
+  const Screen = screen ? SCREENS[screen] : null;
   const gameOver = state.flags.gameOver === true;
+  const today = state.stats.today;
+  const hour = Math.floor(state.clock.timeMin / 60) % 24;
+  const openNow = isCustomerHour(hour) && !state.flags.blackout;
+  const units = Object.keys(state.products).reduce((n, id) => n + stockOf(state, id), 0);
+  const inTransit = state.orders.filter((o) => o.status === "inTransit").length;
+  const dueBills = state.bills.filter((b) => b.status !== "paid").length;
+  const broken = state.store.equipment.filter((e) => e.broken).length;
 
   // Avisos: solo las notificaciones nuevas desde la última revisión; las previas a montar no se muestran.
   const [toasts, setToasts] = useState<ToastItem[]>([]);
@@ -115,20 +161,13 @@ function GameShell() {
     const last = all.at(-1);
     if (!last || last.id === seenRef.current) return;
     const seenIdx =
-      seenRef.current === null
-        ? -1
-        : all.findIndex((n) => n.id === seenRef.current);
-    const fresh =
-      seenIdx >= 0 ? all.slice(seenIdx + 1) : all.slice(-MAX_TOASTS);
+      seenRef.current === null ? -1 : all.findIndex((n) => n.id === seenRef.current);
+    const fresh = seenIdx >= 0 ? all.slice(seenIdx + 1) : all.slice(-MAX_TOASTS);
     seenRef.current = last.id;
     setToasts((prev) =>
       [
         ...prev,
-        ...fresh.map((n) => ({
-          id: n.id,
-          severity: n.severity,
-          message: n.message,
-        })),
+        ...fresh.map((n) => ({ id: n.id, severity: n.severity, message: n.message })),
       ].slice(-MAX_TOASTS),
     );
   }, [engine, revision]);
@@ -138,37 +177,83 @@ function GameShell() {
   );
 
   return (
-    <div className="app-shell">
+    <div className="game">
       <a className="skip-link" href="#main">
         Saltar al contenido
       </a>
-      <header className="shell-top">
-        <span className="shell-brand">
-          <CartIcon size={18} />
-          <span className="shell-brand-name">{state.meta.gameName}</span>
-        </span>
-        <span className="shell-time">
-          <span className="shell-date">{formatDate(state.clock.timeMin)}</span>
-          <span className="shell-clock">
-            {formatClock(state.clock.timeMin)}
+      <div className="game__main" id="main">
+        <IsoView />
+        <div className="hud-money">
+          <span className={state.ledger.balanceCents < 0 ? "negative" : ""}>
+            {money(state.ledger.balanceCents)}
           </span>
-        </span>
-        <span
-          className={`shell-money ${state.ledger.balanceCents < 0 ? "negative" : ""}`}
-        >
-          {money(state.ledger.balanceCents)}
-        </span>
-        {state.flags.blackout && (
-          <span className="shell-blackout">
-            <BoltIcon size={14} />
-            Sin luz
-          </span>
+          <div className="hud-stats">
+            <span>
+              <small>VENTAS</small>
+              {money(today.revenueCents)}
+            </span>
+            <span>
+              <small>CLIENTES</small>
+              {today.served}
+            </span>
+            <span>
+              <small>REPUT.</small>
+              {Math.round(state.store.reputation)}
+            </span>
+            <span>
+              <small>SATISF.</small>
+              {Math.round(state.store.satisfaction)}
+            </span>
+          </div>
+        </div>
+        {saveId && !gameOver && (
+          <TutorialPanel state={state} saveId={saveId} onNavigate={setScreen} />
         )}
-        <div
-          className="shell-speed"
-          role="group"
-          aria-label="Velocidad de simulación"
-        >
+        {screen && Screen && (
+          <Window
+            title={NAV.find((n) => n.id === screen)?.label ?? ""}
+            onClose={() => setScreen(null)}
+          >
+            <Screen />
+          </Window>
+        )}
+        <ToastStack items={toasts} onDismiss={dismissToast} />
+      </div>
+      <aside className="side" aria-label="Menú del juego">
+        <div className="logo" aria-label={state.meta.gameName}>
+          <span className="logo__a">SUPERMARKET</span>
+          <span className="logo__b">TYCOON</span>
+          <small>{state.meta.gameName}</small>
+        </div>
+        <nav className="tools" aria-label="Secciones">
+          {NAV.map((item) => {
+            const NavIcon = ScreenIcons[item.id];
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className="tool"
+                title={item.label}
+                aria-label={item.label}
+                aria-pressed={screen === item.id}
+                onClick={() => setScreen(screen === item.id ? null : item.id)}
+              >
+                <NavIcon size={24} />
+              </button>
+            );
+          })}
+          <button type="button" className="tool" title="Guardar partida" aria-label="Guardar partida" onClick={saveNow}>
+            <SaveIcon />
+          </button>
+          <button type="button" className="tool" title="Salir al menú" aria-label="Salir al menú" onClick={quitToMenu}>
+            <ExitIcon />
+          </button>
+        </nav>
+        <div className="clockbox">
+          <span className="clockbox__date">{formatDate(state.clock.timeMin)}</span>
+          <span className="clockbox__time">{formatClock(state.clock.timeMin)}</span>
+        </div>
+        <div className="speed" role="group" aria-label="Velocidad de simulación">
           {SPEEDS.map((s) => (
             <button
               key={s}
@@ -182,36 +267,32 @@ function GameShell() {
             </button>
           ))}
         </div>
-      </header>
-      <div className="shell-body">
-        <nav className="shell-nav" aria-label="Secciones">
-          {NAV.map((item) => {
-            const NavIcon = ScreenIcons[item.id];
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-current={screen === item.id ? "page" : undefined}
-                onClick={() => setScreen(item.id)}
-              >
-                <NavIcon size={20} />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-        <main id="main" className="content" tabIndex={-1}>
-          {saveId && !gameOver && (
-            <TutorialPanel
-              state={state}
-              saveId={saveId}
-              onNavigate={setScreen}
-            />
-          )}
-          <Screen />
-        </main>
-      </div>
-      <ToastStack items={toasts} onDismiss={dismissToast} />
+        <h2 className="side__h">Instalaciones</h2>
+        <div className="facs">
+          <Facility
+            tone={state.flags.blackout ? "red" : openNow ? "green" : "grey"}
+            title="Tienda"
+            lines={[
+              `${state.employees.length} empleados`,
+              `${state.store.equipment.length} equipos${broken ? ` · ${broken} averiados` : ""}`,
+              state.flags.blackout ? "sin luz" : openNow ? "abierta" : "cerrada",
+            ]}
+            onClick={() => setScreen("store")}
+          />
+          <Facility
+            tone={units === 0 ? "red" : "green"}
+            title="Almacén"
+            lines={[`${units} uds en stock`, `${inTransit} pedidos en camino`]}
+            onClick={() => setScreen("inventory")}
+          />
+          <Facility
+            tone={dueBills > 0 ? "blue" : "grey"}
+            title="Oficina"
+            lines={[`${dueBills} facturas por pagar`, `${state.employees.length} en plantilla`]}
+            onClick={() => setScreen("finance")}
+          />
+        </div>
+      </aside>
       {gameOver && (
         <GameOverModal
           state={state}

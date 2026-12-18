@@ -1,17 +1,17 @@
-# Graph Report - OpenSuperMarketWebSim  (2026-11-09)
+# Graph Report - OpenSupermarketWebSim  (2026-12-18)
 
 ## Corpus Check
-- 350 files · ~429,502 words
+- 351 files · ~433,437 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: .css 9, (none) 2)
 
 ## Summary
-- 3397 nodes · 6009 edges · 262 communities (249 shown, 13 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 158 edges (avg confidence: 0.85)
+- 3384 nodes · 6096 edges · 256 communities (243 shown, 13 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 157 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `92c6cdf0`
+- Built from commit: `e850177b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,14 +19,14 @@
 - sloplint.mjs
 - pull-hig.mjs
 - App.tsx
-- time.ts
+- solvency.ts
 - refcheck.mjs
 - theme.mjs
 - storeOps.ts
 - pages.yml
 - package.json
 - restock.ts
-- sprites.ts
+- art.ts
 - report
 - getAttr
 - resolveVars
@@ -34,18 +34,18 @@
 - Typography
 - ref_node_fs
 - Live Activities
-- balance.test.ts
+- newGame.ts
 - Widgets
 - macrostructures.md
 - Apple Pay
 - sloplint-render.mjs
-- MainMenu.tsx
+- saveRepo.ts
 - sf-symbols.md
 - Machine learning
 - Apple Design Skill
 - capture.mjs
 - compilerOptions
-- newGame.ts
+- state.ts
 - SimCtx
 - App Clips
 - The menu bar
@@ -162,7 +162,7 @@
 - Custom: a page of its own
 - Fonts
 - Layout
-- Redesign
+- IsoView.tsx
 - Ponytail Help
 - Code audit
 - Context menus
@@ -232,7 +232,7 @@
 - Supermarket Tycoon
 - Action sheets
 - StoreScreen.tsx
-- dayOf
+- scene.ts
 - sheets.md
 - Collections
 - Color wells
@@ -250,12 +250,9 @@
 - ponytail-review/SKILL.md
 - Ponytail
 - Cross-platform translation
-- tutorial.ts
 - index.tsx
-- GameShell
 - path-controls.md
 - ponytail-debt/SKILL.md
-- render.ts
 - tsconfig.json
 - CLAUDE.md
 - .claude/CLAUDE.md
@@ -274,9 +271,6 @@
 - gyro-and-accelerometer.md
 - Panels
 - Web views
-- pixel.test.ts
-- all
-- repeat
 
 ## God Nodes (most connected - your core abstractions)
 1. `report()` - 90 edges
@@ -284,28 +278,28 @@
 3. `resolveVars()` - 42 edges
 4. `dayOf()` - 42 edges
 5. `GameState` - 37 edges
-6. `money()` - 29 edges
-7. `SimCtx` - 27 edges
-8. `useGame()` - 27 edges
-9. `getAttr()` - 25 edges
-10. `Card()` - 25 edges
+6. `IsoView()` - 32 edges
+7. `money()` - 31 edges
+8. `useGame()` - 28 edges
+9. `SimCtx` - 27 edges
+10. `Icon()` - 26 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Surfaces` --references--> `record()`  [INFERRED]
   .claude/skills/hallmark/references/themes/ultraviolet.md → src/domain/economy.ts
 - `Tokens` --references--> `record()`  [INFERRED]
   .claude/skills/hallmark/references/themes/ultraviolet.md → src/domain/economy.ts
+- `What a redesign keeps` --references--> `key()`  [INFERRED]
+  .claude/skills/hallmark/references/redesign.md → src/domain/tutorial.ts
 - `DTCG `tokens.json`` --references--> `clamp()`  [INFERRED]
   .claude/skills/hallmark/references/export-formats.md → src/sim/customerSystem.ts
 - `Fluid and discrete` --references--> `clamp()`  [INFERRED]
   .claude/skills/hallmark/references/responsive.md → src/sim/customerSystem.ts
-- `Build` --references--> `check()`  [INFERRED]
-  .claude/skills/hallmark/references/redesign.md → .claude/skills/hallmark/scripts/theme.mjs
 
 ## Import Cycles
 - None detected.
 
-## Communities (262 total, 13 thin omitted)
+## Communities (256 total, 13 thin omitted)
 
 ### Community 0 - "sloplint.mjs"
 Cohesion: 0.03
@@ -316,24 +310,24 @@ Cohesion: 0.07
 Nodes (65): abstractOf(), ALL_PLATFORMS, anchorEntries(), anchorMapFor(), cellText(), collapseBlankLines(), collectReferences(), coveredPlatformsLine() (+57 more)
 
 ### Community 2 - "App.tsx"
-Cohesion: 0.18
-Nodes (31): formatDay(), monthlyPaymentCents(), CATEGORY_NAMES, BillStatus, giveRaise(), setSellingPrice(), toggleProductActive(), Severity (+23 more)
-
-### Community 3 - "time.ts"
 Cohesion: 0.11
-Nodes (24): DAYS_PER_WEEK, DAYS_PER_YEAR, formatClock(), formatDate(), formatDateTime(), MIN_PER_HOUR, MONTH_NAMES, MONTHS_PER_YEAR (+16 more)
+Nodes (48): react, App(), ExitIcon(), Facility(), GameShell(), NAV, SaveIcon(), SCREENS (+40 more)
+
+### Community 3 - "solvency.ts"
+Cohesion: 0.22
+Nodes (12): BANKRUPTCY_DEBT_DAYS, BANKRUPTCY_OVERDUE_BILLS, bankruptcyReason(), countOverdueBills(), DEBT_WARNING_DAYS, gameOverMessage(), GameOverReason, isBelowOverdraft() (+4 more)
 
 ### Community 4 - "refcheck.mjs"
 Cohesion: 0.04
 Nodes (47): args, AS_JSON, BY_BASE, CANON, catalogFaces, clean, exemplarDir, expectations (+39 more)
 
 ### Community 5 - "theme.mjs"
-Cohesion: 0.09
-Nodes (51): addLog(), ADJUST, args, ASK, BASE_CUSTOM, buildIndex(), check(), contrastOf() (+43 more)
+Cohesion: 0.05
+Nodes (72): After, Before, Build, Depth, Redesign, The ask, The plan, What a redesign keeps (+64 more)
 
 ### Community 6 - "storeOps.ts"
-Cohesion: 0.12
-Nodes (29): ACCOUNTING_HOUR, DAYS_PER_MONTH, monthLabel(), BLACKOUT_AFTER_OVERDUE_DAYS, KWH_PRICE_CENTS, LATE_FEE_RATE, LOAN_OFFER_MAP, LOAN_OFFERS (+21 more)
+Cohesion: 0.09
+Nodes (39): ACCOUNTING_HOUR, dayOf(), DAYS_PER_MONTH, monthLabel(), BLACKOUT_AFTER_OVERDUE_DAYS, KWH_PRICE_CENTS, LATE_FEE_RATE, LOAN_OFFER_MAP (+31 more)
 
 ### Community 7 - "pages.yml"
 Cohesion: 0.07
@@ -344,12 +338,12 @@ Cohesion: 0.07
 Nodes (38): dependencies, react@^19.2.8, react-dom@^19.2.8, zod@^4.4.3, zustand@^5.0.15, devDependencies, oxlint@^1.75.0, prettier@^3.9.6 (+30 more)
 
 ### Community 9 - "restock.ts"
-Cohesion: 0.15
-Nodes (32): productDef(), SUPPLIER_MAP, SupplierDef, supplierDef(), SUPPLIERS, capacityByStorage(), incomingByStorage(), incomingQty() (+24 more)
+Cohesion: 0.13
+Nodes (32): ProductCategory, productDef, PRODUCTS, SUPPLIER_MAP, supplierDef, SUPPLIERS, incomingByStorage(), stockByStorage() (+24 more)
 
-### Community 10 - "sprites.ts"
-Cohesion: 0.07
-Nodes (26): ProductCategory, BOX, CHECKOUT, CUSTOMER_SWAPS, customerCache, Direction, DOOR, DOOR_OPEN (+18 more)
+### Community 10 - "art.ts"
+Cohesion: 0.11
+Nodes (51): ART, backdropSprite(), BOTTLES, Bounds, cache, CatColors, categoryIndex(), CATS (+43 more)
 
 ### Community 11 - "report"
 Cohesion: 0.08
@@ -379,9 +373,9 @@ Nodes (10): globalRoot(), script, png, script, main(), OK(), script, dir (+2 mor
 Cohesion: 0.07
 Nodes (28): Adding transitions and animating content updates, Anatomy, Best practices, CarPlay, CarPlay dimensions, Change log, Choosing colors, Compact (+20 more)
 
-### Community 18 - "balance.test.ts"
-Cohesion: 0.16
-Nodes (16): vitest, MIN_PER_DAY, hire(), setMinStock(), setup(), pushNotification(), hireBaselineStaff(), SUPPLIER_BY_STORAGE (+8 more)
+### Community 18 - "newGame.ts"
+Cohesion: 0.09
+Nodes (25): vitest, Rng, MIN_PER_DAY, createBill(), payBill(), generateApplicant(), hire(), refreshApplicants() (+17 more)
 
 ### Community 19 - "Widgets"
 Cohesion: 0.08
@@ -399,9 +393,9 @@ Nodes (23): Apple Pay, Apple Pay button, Apple Pay mark, Black, Button size and 
 Cohesion: 0.18
 Nodes (21): CHROMES, contrast(), focusRing(), frames(), hideStyles(), inventory(), isUrl(), lineBreaks() (+13 more)
 
-### Community 24 - "MainMenu.tsx"
-Cohesion: 0.12
-Nodes (12): HeroProps, react, deleteGame(), listSaves(), readIndex(), ErrorBox(), drawStorefront(), MainMenu() (+4 more)
+### Community 24 - "saveRepo.ts"
+Cohesion: 0.15
+Nodes (18): deleteGame(), equipmentSchema, hourSnapshotSchema, listSaves(), loadGame(), migrate(), placementSchema, productSchema (+10 more)
 
 ### Community 25 - "sf-symbols.md"
 Cohesion: 0.18
@@ -423,13 +417,13 @@ Nodes (15): argv, chrome, CHROMES, HERE, isUrl, made, out, roots (+7 more)
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowArbitraryExtensions, allowImportingTsExtensions, erasableSyntaxOnly, jsx, lib, module, moduleDetection (+11 more)
 
-### Community 30 - "newGame.ts"
-Cohesion: 0.06
-Nodes (42): Rng, Speed, Role, Bill, Loan, Transaction, Applicant, dailyEmployeeUpkeep() (+34 more)
+### Community 30 - "state.ts"
+Cohesion: 0.13
+Nodes (21): Speed, Role, Bill, Loan, Transaction, Applicant, Employee, InventoryLot (+13 more)
 
 ### Community 31 - "SimCtx"
-Cohesion: 0.14
-Nodes (12): CLOSE_HOUR, onDutyAt(), SimCtx, billingSystem, deliverySystem, employeeSystem, GameEngine, SimSystem (+4 more)
+Cohesion: 0.09
+Nodes (26): CLOSE_HOUR, SPEED_MIN_PER_SEC, toParts(), effectiveProductivity(), onDutyAt(), consumeStock(), removeExpiredLots(), demandFactor() (+18 more)
 
 ### Community 32 - "App Clips"
 Cohesion: 0.11
@@ -492,8 +486,8 @@ Cohesion: 0.14
 Nodes (14): Black, Button size and corner radius, Change log, Collecting data, Creating a custom Sign in with Apple button, Custom buttons with a logo and text, Custom logo-only buttons, Displaying buttons (+6 more)
 
 ### Community 47 - "StoreCanvas.tsx"
-Cohesion: 0.08
-Nodes (54): MapState, tilesOf(), HourSnapshot, Agent, buildLayout(), CheckoutSpot, createRng(), Crowd (+46 more)
+Cohesion: 0.12
+Nodes (37): doorTiles(), isWall(), tilesOf(), Agent, buildLayout(), CheckoutSpot, createRng(), Crowd (+29 more)
 
 ### Community 48 - "Augmented reality"
 Cohesion: 0.15
@@ -891,9 +885,9 @@ Nodes (8): Banned as a default, Body faces, Display faces the catalog does not u
 Cohesion: 0.22
 Nodes (9): 1. The canvas, 2. Sizes, 3. Rhythm between sections, 4. A section, 5. Compositions, 6. The hero, 7. The page, 8. Before shipping (+1 more)
 
-### Community 147 - "Redesign"
-Cohesion: 0.22
-Nodes (8): After, Before, Build, Depth, Redesign, The ask, The plan, What a redesign keeps
+### Community 147 - "IsoView.tsx"
+Cohesion: 0.14
+Nodes (26): canPlace(), footprint(), inStorageZone(), placeEquipment(), STORAGE_ZONE, canMoveTo(), clampedTarget(), clampOffset() (+18 more)
 
 ### Community 148 - "Ponytail Help"
 Cohesion: 0.22
@@ -1168,12 +1162,12 @@ Cohesion: 0.40
 Nodes (5): Action sheets, Best practices, Mobile (iOS, iPadOS), Platform considerations, Related guidelines
 
 ### Community 216 - "StoreScreen.tsx"
-Cohesion: 0.10
-Nodes (51): EQUIPMENT, EQUIPMENT_MAP, EquipmentType, REPAIR_COST_FACTOR, levelDef(), STORE_LEVELS, StoreLevelDef, CAMPAIGN_MAP (+43 more)
+Cohesion: 0.11
+Nodes (29): EQUIPMENT, EQUIPMENT_MAP, EquipmentDef, EquipmentType, REPAIR_COST_FACTOR, levelDef(), STORE_LEVELS, StoreLevelDef (+21 more)
 
-### Community 217 - "dayOf"
-Cohesion: 0.18
-Nodes (21): dayOf(), isCustomerHour(), EquipmentDef, PRODUCT_MAP, ProductDef, PRODUCTS, StorageType, effectiveProductivity() (+13 more)
+### Community 217 - "scene.ts"
+Cohesion: 0.10
+Nodes (25): MapState, EquipmentKind, CASHIER_LOOK, CUSTOMER_VARIANTS, customerLook(), Facing, HEIGHT, Kind (+17 more)
 
 ### Community 218 - "sheets.md"
 Cohesion: 0.11
@@ -1212,8 +1206,8 @@ Cohesion: 0.40
 Nodes (5): Best practices, Desktop (macOS), Platform considerations, Related guidelines, Steppers
 
 ### Community 227 - "ScheduleScreen.tsx"
-Cohesion: 0.20
-Nodes (17): formatMinutesAsHM(), OPEN_HOUR, WEEKDAY_NAMES, ROLE_MAP, RoleDef, ROLES, addShift(), removeShift() (+9 more)
+Cohesion: 0.12
+Nodes (26): DAYS_PER_WEEK, DAYS_PER_YEAR, formatClock(), formatDate(), formatDateTime(), formatMinutesAsHM(), MIN_PER_HOUR, MONTH_NAMES (+18 more)
 
 ### Community 228 - "design.md: the locked system"
 Cohesion: 0.40
@@ -1243,17 +1237,9 @@ Nodes (4): Before you write, Levels, Ponytail, The smallest complete change
 Cohesion: 0.50
 Nodes (3): Conventions to check, Cross-platform translation, Vocabulary
 
-### Community 235 - "tutorial.ts"
-Cohesion: 0.16
-Nodes (16): DEFAULT_PROGRESS, isStepDone(), key(), loadProgress(), Predicate, saveProgress(), TUTORIAL_STEPS, tutorialPredicates (+8 more)
-
 ### Community 236 - "index.tsx"
 Cohesion: 0.11
-Nodes (31): NAV, SCREENS, SPEED_NAME, SpeedLabel(), SPEEDS, Modal(), GameOverModal(), GameOverModalProps (+23 more)
-
-### Community 237 - "GameShell"
-Cohesion: 0.16
-Nodes (5): App(), GameShell(), GameStore, Toast(), ToastStack()
+Nodes (29): HeroProps, SpeedLabel(), BlockIcon(), BoltIcon(), BoxIcon(), CalendarIcon(), CartIcon(), ChartIcon() (+21 more)
 
 ### Community 238 - "path-controls.md"
 Cohesion: 0.40
@@ -1262,10 +1248,6 @@ Nodes (4): Best practices, Path controls, Platform considerations, Related guide
 ### Community 239 - "ponytail-debt/SKILL.md"
 Cohesion: 0.50
 Nodes (3): Boundaries, Output, Scan
-
-### Community 240 - "render.ts"
-Cohesion: 0.19
-Nodes (11): isPaletteKey(), PALETTE, PALETTE_KEYS, PaletteKey, TRANSPARENT, cache, createCanvas(), drawSprite() (+3 more)
 
 ### Community 244 - "Outline views"
 Cohesion: 0.50
@@ -1291,35 +1273,23 @@ Nodes (5): Best practices, HUD-style panels, Panels, Platform considerations, Re
 Cohesion: 0.50
 Nodes (3): Best practices, Platform considerations, Web views
 
-### Community 259 - "pixel.test.ts"
-Cohesion: 0.22
-Nodes (9): BROKEN_OVERLAY, CATEGORIES, categoryFor(), CHECKOUT_SCREEN, CUSTOMER_VARIANTS, DIRECTIONS, EQUIPMENT_TYPES, spriteFor() (+1 more)
-
-### Community 260 - "all"
-Cohesion: 0.33
-Nodes (9): all(), baseFrames(), cashierSprite(), customerSprite(), mirrorRows(), overlay(), stockerSprite(), swapPalette() (+1 more)
-
-### Community 261 - "repeat"
-Cohesion: 0.33
-Nodes (7): figure(), goodsRows(), makeCooler(), makeShelf(), padSides(), repeat(), SHELF_SPRITES
-
 ## Knowledge Gaps
 - **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `clamp()` connect `Responsive` to `dayOf`?**
-  _High betweenness centrality (0.092) - this node is a cross-community bridge._
+- **Why does `face()` connect `art.ts` to `refcheck.mjs`?**
+  _High betweenness centrality (0.077) - this node is a cross-community bridge._
 - **Should `sloplint.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.03110047846889952 - nodes in this community are weakly interconnected._
 - **Should `pull-hig.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.06603346901854365 - nodes in this community are weakly interconnected._
-- **Should `time.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.10591133004926108 - nodes in this community are weakly interconnected._
+- **Should `App.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.11388329979879276 - nodes in this community are weakly interconnected._
 - **Should `refcheck.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.03636363636363636 - nodes in this community are weakly interconnected._
 - **Should `theme.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.0889894419306184 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0519311911716975 - nodes in this community are weakly interconnected._
 - **Should `storeOps.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08888888888888889 - nodes in this community are weakly interconnected._
