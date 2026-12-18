@@ -3,103 +3,53 @@ import { deleteGame, listSaves } from "../persistence/saveRepo";
 import { useGameStore } from "../state/gameStore";
 import { Card, ErrorBox } from "./components";
 import { money } from "./format";
-import {
-  TILE,
-  cashierSprite,
-  customerSprite,
-  drawSprite,
-  spriteFor,
-  stockerSprite,
-  tileSprite,
-  type SpriteMap,
-} from "./storeview/pixel";
+import { sceneBounds } from "./storeview/iso/art";
+import { drawScene, type SceneInput } from "./storeview/iso/scene";
 import "./menu.css";
 
-/** Escaparate estático: 6 x 4 casillas, escala entera para que el pixel-art quede nítido. */
-const COLS = 6;
-const ROWS = 4;
-const SCALE = 3;
-const STAGE_W = COLS * TILE * SCALE;
-const STAGE_H = ROWS * TILE * SCALE;
+/** Escaparate: una tienda pequeña dibujada con el mismo motor isométrico del juego. */
+const SCALE = 2;
+const MAP = {
+  w: 9,
+  h: 8,
+  placements: [
+    { equipmentId: "s1", x: 4, y: 2, rot: 0 as const },
+    { equipmentId: "s2", x: 6, y: 2, rot: 0 as const },
+    { equipmentId: "f1", x: 1, y: 4, rot: 1 as const },
+    { equipmentId: "z1", x: 3, y: 4, rot: 0 as const },
+    { equipmentId: "c1", x: 6, y: 5, rot: 0 as const },
+  ],
+};
+const BOUNDS = sceneBounds(MAP.w, MAP.h);
+const STAGE_W = (BOUNDS.maxX - BOUNDS.minX) * SCALE;
+const STAGE_H = (BOUNDS.maxY - BOUNDS.minY) * SCALE;
 
-interface Piece {
-  key: string;
-  rows: SpriteMap;
-  col: number;
-  row: number;
-}
-
-function storefrontPieces(): Piece[] {
-  const pieces: Piece[] = [];
-  for (let row = 0; row < ROWS; row++) {
-    for (let col = 0; col < COLS; col++) {
-      if (row === 0) {
-        const door = col === 2;
-        pieces.push(
-          door
-            ? { key: "door", rows: tileSprite("door"), col, row }
-            : { key: "wall", rows: tileSprite("wall"), col, row },
-        );
-      } else {
-        const v = (col + row) % 2;
-        pieces.push({
-          key: `floor${v}`,
-          rows: tileSprite("floor", v),
-          col,
-          row,
-        });
-      }
-    }
-  }
-  // Estanterías, nevera y congelador contra la pared.
-  pieces.push({ key: "fridge", rows: spriteFor("fridge"), col: 0, row: 1 });
-  pieces.push({ key: "freezer", rows: spriteFor("freezer"), col: 5, row: 1 });
-  for (const col of [1, 2, 3, 4]) {
-    const id = `menu-shelf-${col}`;
-    pieces.push({ key: id, rows: spriteFor("shelf", id), col, row: 1 });
-  }
-  // Personal y clientes sobre el suelo; la caja al fondo.
-  pieces.push({
-    key: "customer-a",
-    rows: customerSprite(1, "down", 0),
-    col: 1,
-    row: 2,
-  });
-  pieces.push({
-    key: "stocker",
-    rows: stockerSprite("right", 0),
-    col: 3,
-    row: 2,
-  });
-  pieces.push({
-    key: "cashier",
-    rows: cashierSprite("down", 0),
-    col: 4,
-    row: 2,
-  });
-  pieces.push({
-    key: "customer-b",
-    rows: customerSprite(3, "left", 0),
-    col: 5,
-    row: 2,
-  });
-  pieces.push({ key: "checkout", rows: spriteFor("checkout"), col: 4, row: 3 });
-  return pieces;
-}
-
-function drawStorefront(ctx: CanvasRenderingContext2D) {
-  ctx.clearRect(0, 0, STAGE_W, STAGE_H);
-  for (const p of storefrontPieces()) {
-    drawSprite(
-      ctx,
-      `menu:${p.key}`,
-      p.rows,
-      p.col * TILE * SCALE,
-      p.row * TILE * SCALE,
-      SCALE,
-    );
-  }
-}
+const SCENE: SceneInput = {
+  map: MAP,
+  equipment: [
+    { id: "s1", type: "shelf", broken: false },
+    { id: "s2", type: "shelf", broken: false },
+    { id: "f1", type: "fridge", broken: false },
+    { id: "z1", type: "freezer", broken: false },
+    { id: "c1", type: "checkout", broken: false },
+  ],
+  storage: { x: 1, y: 1, w: 2, h: 2 },
+  walkers: [
+    { x: 4, y: 4, dir: "right", frame: 0, variant: 1, basket: true },
+    { x: 5, y: 3, dir: "down", frame: 0, variant: 4, basket: false },
+    { x: 5, y: 6, dir: "up", frame: 0, variant: 7, basket: true },
+  ],
+  cashiers: [{ x: 6, y: 5 }],
+  stocker: { x: 1.5, y: 2, dir: "right", frame: 0 },
+  doorOpen: true,
+  blackout: false,
+  hour: 12,
+  time: 0,
+  still: true,
+  hoverId: null,
+  selectedId: null,
+  ghost: null,
+};
 
 function Storefront() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -107,7 +57,9 @@ function Storefront() {
   useEffect(() => {
     // Sin canvas (SSR, pruebas o navegadores antiguos) el escaparate simplemente no se dibuja.
     const ctx = canvasRef.current?.getContext("2d") ?? null;
-    if (ctx) drawStorefront(ctx);
+    if (!ctx) return;
+    ctx.setTransform(SCALE, 0, 0, SCALE, -BOUNDS.minX * SCALE, -BOUNDS.minY * SCALE);
+    drawScene(ctx, SCENE);
   }, []);
 
   return (

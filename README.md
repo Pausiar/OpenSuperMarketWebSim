@@ -73,10 +73,16 @@ puede plegar o ocultar, y esa preferencia se guarda en el navegador de cada part
 
 ## Capa visual
 
-La tienda en vivo (panel de inicio y pantalla de tienda) es una vista de solo lectura en
-`<canvas>` que dibuja el plano 2D y figurantes de ambiente a partir de la instantánea horaria
-(`live`). Usa su propio generador de números aleatorios: no altera la simulación ni las
-partidas guardadas. Durante un apagón la vista se oscurece y muestra la etiqueta APAGÓN.
+La tienda se muestra a pantalla completa en una vista isométrica pixel-art (`src/ui/storeview/iso`),
+dibujada en un `<canvas>` a partir del plano 2D y de la instantánea horaria (`live`). Interfaz al
+estilo Crypto Miner Tycoon: barra lateral con iconos, reloj, velocidades e «Instalaciones»; las
+pantallas de gestión se abren como ventanas flotantes arrastrables.
+
+- **Rueda**: zoom · **arrastrar el fondo**: mover la vista · **arrastrar una pieza**: recolocarla ·
+  **clic derecho** sobre una pieza: rotar (R), reparar, vender o abrir la gestión de la tienda.
+- Los sprites se generan por código (`iso/gfx.ts`, `iso/art.ts`) y la composición con orden por
+  profundidad está en `iso/scene.ts`. Los figurantes usan su propio RNG: no alteran la simulación
+  ni las partidas guardadas. Durante un apagón la vista se oscurece.
 
 ## Guardado (versión 2)
 

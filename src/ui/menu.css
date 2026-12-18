@@ -19,8 +19,8 @@
 }
 .menu-canvas {
   display: block;
-  width: 288px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 568px;
   height: auto;
   image-rendering: pixelated;
   image-rendering: crisp-edges;

@@ -22,10 +22,10 @@ interface GameStore {
   saveId: string | null;
   /** Se incrementa tras cada mutación para que React re-renderice. */
   revision: number;
-  screen: ScreenId;
+  screen: ScreenId | null;
   lastSavedDay: number;
 
-  setScreen(screen: ScreenId): void;
+  setScreen(screen: ScreenId | null): void;
   newGame(name: string): void;
   loadGame(id: string): string | null;
   saveNow(): void;
@@ -40,7 +40,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   engine: null,
   saveId: null,
   revision: 0,
-  screen: 'dashboard',
+  screen: null,
   lastSavedDay: 0,
 
   setScreen: (screen) => set({ screen }),
@@ -49,7 +49,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const state = createNewGame(name.trim() || 'Mi supermercado', randomSeed());
     const engine = new GameEngine(state, createSystems());
     const saveId = repo.saveGame(state);
-    set({ engine, saveId, revision: 0, screen: 'dashboard', lastSavedDay: 0 });
+    set({ engine, saveId, revision: 0, screen: null, lastSavedDay: 0 });
   },
 
   loadGame: (id) => {
@@ -60,7 +60,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         engine,
         saveId: id,
         revision: 0,
-        screen: 'dashboard',
+        screen: null,
         lastSavedDay: dayOf(state.clock.timeMin),
       });
       return null;
@@ -82,7 +82,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   quitToMenu: () => {
     get().saveNow();
-    set({ engine: null, saveId: null, screen: 'dashboard' });
+    set({ engine: null, saveId: null, screen: null });
   },
 
   setSpeed: (speed) => {

@@ -7,7 +7,6 @@ import { levelDef } from "../../domain/data/levels";
 import { useGameStore } from "../../state/gameStore";
 import { Badge, Card, Stat } from "../components";
 import { money, num } from "../format";
-import { StoreCanvas } from "../storeview/StoreCanvas";
 import { useGame } from "../useGame";
 
 export function DashboardScreen() {
@@ -32,16 +31,8 @@ export function DashboardScreen() {
     <div className="screen">
       <h1>Panel de control</h1>
 
-      <Card title="Tienda en vivo">
+      <Card title="Resumen de hoy">
         <div className="live-hero">
-          <StoreCanvas
-            map={state.map}
-            equipment={state.store.equipment}
-            live={state.live}
-            blackout={state.flags.blackout}
-            speed={state.clock.speed}
-            hour={(state.clock.timeMin / 60) % 24}
-          />
           <div className="live-hero__kpis">
             <Stat
               label="Caja"

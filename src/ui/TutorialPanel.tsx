@@ -8,7 +8,6 @@ import {
   saveProgress,
   type TutorialProgress,
 } from "../domain/tutorial";
-import { CheckIcon } from "./icons";
 import "./tutorial.css";
 
 export interface TutorialPanelProps {
@@ -17,118 +16,56 @@ export interface TutorialPanelProps {
   onNavigate?: (screen: ScreenId) => void;
 }
 
-export function TutorialPanel({
-  state,
-  saveId,
-  onNavigate,
-}: TutorialPanelProps) {
-  const [progress, setProgress] = useState<TutorialProgress>(() =>
-    loadProgress(saveId),
-  );
+/** Objetivo actual, arriba al centro de la vista (como «Mine one Bitcoin» del Crypto Miner). */
+export function TutorialPanel({ state, saveId, onNavigate }: TutorialPanelProps) {
+  const [progress, setProgress] = useState<TutorialProgress>(() => loadProgress(saveId));
+  useEffect(() => setProgress(loadProgress(saveId)), [saveId]);
 
-  useEffect(() => {
-    setProgress(loadProgress(saveId));
-  }, [saveId]);
-
+  if (progress.dismissed) return null;
   const update = (patch: Partial<TutorialProgress>) => {
     const next = { ...progress, ...patch };
     setProgress(next);
     saveProgress(saveId, next);
   };
 
-  if (progress.dismissed) return null;
-
-  const done = TUTORIAL_STEPS.map((s) =>
-    isStepDone(s.id, state, progress.acked),
-  );
-  const total = TUTORIAL_STEPS.length;
+  const done = TUTORIAL_STEPS.map((s) => isStepDone(s.id, state, progress.acked));
   const count = done.filter(Boolean).length;
-  const currentIdx = done.indexOf(false);
-  const open = !progress.collapsed;
+  const idx = done.indexOf(false);
+  const step = TUTORIAL_STEPS[idx];
 
   return (
-    <section className="tut" aria-label="Guía de inicio">
-      <div className="tut-head">
-        <button
-          type="button"
-          className="tut-toggle"
-          aria-expanded={open}
-          aria-controls="tut-list"
-          onClick={() => update({ collapsed: open })}
-        >
-          <span className="tut-title">Primeros pasos</span>
-          <span className="tut-count">
-            {count} de {total}
-          </span>
-        </button>
-        <button
-          type="button"
-          className="tut-close"
-          onClick={() => update({ dismissed: true })}
-        >
-          Ocultar guía
-        </button>
-      </div>
-      <div
-        className="tut-bar"
-        role="progressbar"
-        aria-label="Progreso de la guía"
-        aria-valuemin={0}
-        aria-valuemax={total}
-        aria-valuenow={count}
-      >
-        <span style={{ width: `${(count / total) * 100}%` }} />
-      </div>
-      {open && (
+    <section className="goal" aria-label="Guía de inicio">
+      {step ? (
         <>
-          <ol className="tut-list" id="tut-list">
-            {TUTORIAL_STEPS.map((step, i) => (
-              <li
-                key={step.id}
-                className={`tut-step${done[i] ? " done" : ""}${i === currentIdx ? " current" : ""}`}
-              >
-                <span className="tut-mark" aria-hidden="true">
-                  <CheckIcon size={12} strokeWidth={3} />
-                </span>
-                <div>
-                  <div className="tut-name">
-                    {step.title}
-                    <span className="tut-sr">
-                      {done[i] ? " (completado)" : " (pendiente)"}
-                    </span>
-                  </div>
-                  {i === currentIdx && <p className="tut-hint">{step.hint}</p>}
-                </div>
-                {!done[i] && (
-                  <div>
-                    {step.manual && isStepDone("day", state, []) ? (
-                      <button
-                        type="button"
-                        className="tut-go"
-                        onClick={() =>
-                          update({ acked: [...progress.acked, step.id] })
-                        }
-                      >
-                        Marcar leído
-                      </button>
-                    ) : null}
-                    {onNavigate && (
-                      <button
-                        type="button"
-                        className="tut-go"
-                        onClick={() => onNavigate(step.target)}
-                      >
-                        Ir
-                      </button>
-                    )}
-                  </div>
-                )}
-              </li>
-            ))}
-          </ol>
-          {count === total && (
-            <p className="tut-done">Listo: ya dominas lo básico.</p>
-          )}
+          <div className="goal__title">{step.title}</div>
+          <div className="goal__hint">{step.hint}</div>
+          <div className="goal__row">
+            <span className="goal__count">
+              Paso {count + 1} de {TUTORIAL_STEPS.length}
+            </span>
+            {step.manual && isStepDone("day", state, []) && (
+              <button type="button" onClick={() => update({ acked: [...progress.acked, step.id] })}>
+                Marcar leído
+              </button>
+            )}
+            {onNavigate && (
+              <button type="button" onClick={() => onNavigate(step.target)}>
+                Ir
+              </button>
+            )}
+            <button type="button" onClick={() => update({ dismissed: true })}>
+              Ocultar
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="goal__title">Listo: ya dominas lo básico</div>
+          <div className="goal__row">
+            <button type="button" onClick={() => update({ dismissed: true })}>
+              Ocultar
+            </button>
+          </div>
         </>
       )}
     </section>
